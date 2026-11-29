@@ -1,11 +1,830 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=20261129.html">
-<title>考公每日练</title>
-</head>
-<body>
-<p>正在跳转到今日练习… <a href="20261129.html">点此打开 2026-11-29 练习</a></p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>时政每日练</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --surface: #fffdf9;
+        --surface-2: #efeadf;
+        --ink: #23201b;
+        --ink-soft: #5c564c;
+        --line: #ddd5c6;
+        --accent: #a62b1f;
+        --accent-ink: #ffffff;
+        --accent-soft: #f6e3df;
+        --ok: #2e7d46;
+        --ok-soft: #e2efe4;
+        --bad: #b3261e;
+        --bad-soft: #f8e3e1;
+        --gold: #8a6d1f;
+        --shadow: 0 1px 3px rgba(60, 48, 30, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171512;
+          --surface: #211e1a;
+          --surface-2: #2a2621;
+          --ink: #ece7dd;
+          --ink-soft: #b3ab9c;
+          --line: #3d3830;
+          --accent: #d95f4e;
+          --accent-ink: #1c0f0c;
+          --accent-soft: #3d231f;
+          --ok: #6fc58a;
+          --ok-soft: #21382a;
+          --bad: #e88a83;
+          --bad-soft: #3d2422;
+          --gold: #c9a94e;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        line-height: 1.7;
+        font-size: 16px;
+      }
+      button { font-family: inherit; cursor: pointer; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+
+      /* ---------- date navigation ---------- */
+      .datenav {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 0 10px;
+      }
+      .datenav-row { display: flex; align-items: center; gap: 8px; }
+      .nav-arrow {
+        flex: 0 0 auto; width: 44px; height: 44px;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface); color: var(--ink);
+        font-size: 20px; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .nav-arrow:disabled { opacity: 0.35; cursor: default; }
+      .nav-arrow:not(:disabled):active { background: var(--surface-2); }
+      .datenav-center { flex: 1 1 auto; text-align: center; min-width: 0; }
+      .datenav-date {
+        font-family: "Noto Serif SC", serif; font-weight: 900;
+        font-size: 22px; letter-spacing: 0.02em; line-height: 1.3;
+      }
+      .datenav-sub { font-size: 12px; color: var(--ink-soft); }
+      .date-pills { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+      .date-pills::-webkit-scrollbar { display: none; }
+      .date-pill {
+        flex: 1 0 auto; min-height: 44px; padding: 6px 12px;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: var(--surface); color: var(--ink-soft);
+        font-size: 13px; text-align: center; white-space: nowrap;
+      }
+      .date-pill .dow { display: block; font-size: 11px; }
+      .date-pill.active {
+        background: var(--accent); border-color: var(--accent);
+        color: var(--accent-ink); font-weight: 700;
+      }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 30px; }
+      .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+      .sec-head h2 {
+        font-family: "Noto Serif SC", serif; font-weight: 900;
+        font-size: 21px; margin: 0; letter-spacing: 0.03em;
+      }
+      .sec-head .sec-note { font-size: 12.5px; color: var(--ink-soft); }
+      .sec-rule { height: 3px; background: var(--accent); border-radius: 2px; width: 44px; margin-bottom: 12px; }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; box-shadow: var(--shadow);
+        padding: 16px 18px; margin-bottom: 12px;
+      }
+
+      /* news */
+      .news-item h3 {
+        font-family: "Noto Serif SC", serif; font-weight: 700;
+        font-size: 17px; margin: 0 0 4px; line-height: 1.5;
+      }
+      .news-src { font-size: 12px; color: var(--gold); font-weight: 500; margin-bottom: 6px; }
+      .news-item p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+
+      /* quiz */
+      .q-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+      .q-num {
+        font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 15px;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--surface-2); color: var(--ink);
+        display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+      }
+      .q-topic {
+        font-size: 12px; font-weight: 700; color: var(--accent);
+        background: var(--accent-soft); border-radius: 999px; padding: 2px 10px;
+      }
+      .q-src { font-size: 12px; color: var(--ink-soft); }
+      .q-verdict { margin-left: auto; font-size: 13px; font-weight: 700; }
+      .q-verdict.right { color: var(--ok); }
+      .q-verdict.wrong { color: var(--bad); }
+      .q-text { font-size: 15.5px; margin: 0 0 12px; }
+      .opts { display: grid; gap: 8px; }
+      .opt {
+        display: flex; gap: 10px; align-items: flex-start;
+        width: 100%; text-align: left; min-height: 44px;
+        padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface); color: var(--ink); font-size: 15px; line-height: 1.55;
+      }
+      .opt .letter {
+        flex: 0 0 auto; font-weight: 700; width: 24px; height: 24px; margin-top: 1px;
+        border: 1px solid var(--line); border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; font-size: 13px;
+      }
+      .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+      .opt.selected .letter { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+      .opt.correct .letter { background: var(--ok); border-color: var(--ok); color: #fff; }
+      .opt.wrongpick { border-color: var(--bad); background: var(--bad-soft); }
+      .opt.wrongpick .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .explain {
+        margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+        background: var(--surface-2); font-size: 14px; color: var(--ink-soft);
+      }
+      .explain b { color: var(--ink); }
+      .explain .ans-line { margin-bottom: 4px; }
+      .explain .ans-line b { color: var(--accent); }
+
+      .quiz-actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+      .btn-primary {
+        min-height: 48px; padding: 10px 28px; border: none; border-radius: 10px;
+        background: var(--accent); color: var(--accent-ink);
+        font-size: 16px; font-weight: 700;
+      }
+      .btn-primary:disabled { opacity: 0.45; cursor: default; }
+      .btn-ghost {
+        min-height: 48px; padding: 10px 20px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); font-size: 15px; font-weight: 500;
+      }
+      .score-box {
+        font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 18px;
+      }
+      .score-box .score-num { color: var(--accent); font-size: 26px; }
+      .quiz-hint { font-size: 13px; color: var(--ink-soft); }
+
+      /* shenlun */
+      .shen-q { font-size: 15px; margin: 0 0 14px; white-space: pre-wrap; }
+      .shen-box { position: relative; }
+      textarea {
+        width: 100%; min-height: 170px; resize: vertical;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--bg); color: var(--ink);
+        font-family: inherit; font-size: 15px; line-height: 1.8;
+        padding: 12px 14px;
+      }
+      textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+      .char-count { font-size: 12.5px; color: var(--ink-soft); text-align: right; margin-top: 6px; }
+      .char-count.over { color: var(--bad); font-weight: 700; }
+      .ref-answer {
+        margin-top: 14px; padding: 14px 16px; border-radius: 10px;
+        background: var(--ok-soft); font-size: 14.5px;
+      }
+      .ref-answer h4 { margin: 0 0 6px; font-size: 14px; color: var(--ok); }
+      .ref-answer p { margin: 0; }
+      .ref-note { margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); }
+
+      /* wrong book */
+      .empty-box {
+        border: 1px dashed var(--line); border-radius: 12px;
+        padding: 28px 18px; text-align: center; color: var(--ink-soft); font-size: 14.5px;
+        background: var(--surface);
+      }
+      .wb-date { font-size: 13px; font-weight: 700; color: var(--gold); margin: 14px 0 8px; }
+      .wb-date:first-child { margin-top: 0; }
+      .wb-item .q-text { margin-bottom: 8px; }
+      .wb-meta { font-size: 13px; margin-top: 10px; }
+      .wb-meta .mine { color: var(--bad); font-weight: 700; }
+      .wb-meta .right-ans { color: var(--ok); font-weight: 700; }
+
+      footer { margin-top: 44px; text-align: center; font-size: 12px; color: var(--ink-soft); }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="datenav" aria-label="日期切换">
+        <div class="datenav-row">
+          <button class="nav-arrow" id="prevBtn" type="button" aria-label="上一天">‹</button>
+          <div class="datenav-center">
+            <div class="datenav-date" id="curDate">—</div>
+            <div class="datenav-sub" id="curSub">—</div>
+          </div>
+          <button class="nav-arrow" id="nextBtn" type="button" aria-label="下一天">›</button>
+        </div>
+        <div class="date-pills" id="datePills" role="tablist" aria-label="历史日期"></div>
+      </nav>
+
+      <main id="dayContent"></main>
+
+      <section aria-labelledby="wbTitle">
+        <div class="sec-rule"></div>
+        <div class="sec-head">
+          <h2 id="wbTitle">错题本</h2>
+          <span class="sec-note" id="wbCount"></span>
+        </div>
+        <div id="wrongBook"></div>
+      </section>
+
+      <footer>时政每日练 · 共 <span id="footDays"></span> 天记录</footer>
+    </div>
+
+    <script>
+      var DATA = {
+  "title": "时政每日练",
+  "days": [
+    {
+      "date": "2026-11-26",
+      "weekday": "周四",
+      "news": [
+        {
+          "title": "习近平对党内法规工作作出重要指示",
+          "source": "新华社 · 2026年11月25日",
+          "summary": "强调坚持把依规治党当作管党治党基本方式，持续高质量推进党内法规制度建设。"
+        },
+        {
+          "title": "神舟二十四号载人飞船发射取得圆满成功",
+          "source": "央视《新闻联播》 · 2026年11月25日",
+          "summary": "长征二号F遥二十四运载火箭在酒泉卫星发射中心点火发射，乘组含首位进入中国空间站的外籍航天员。"
+        },
+        {
+          "title": "习近平向“声援巴勒斯坦人民国际日”纪念大会致贺电",
+          "source": "新华社 · 2026年11月25日",
+          "summary": "贺电主张推动巴以重启和谈、实现加沙持久停火，为中东地区长治久安创造有利条件。"
+        }
+      ],
+      "xingce": [
+        {
+          "date": "2026-11-26",
+          "topic": "言语理解",
+          "source": "行测·言语理解",
+          "question": "下列各句中，没有语病的一项是（ ）。",
+          "options": [
+            "通过这次活动，使我明白了团结的重要性。",
+            "他那崇高的革命品质，经常浮现在我的脑海中。",
+            "我们要认真克服并随时发现工作中的缺点。",
+            "夜深了，夜空中繁星闪烁，月光如水。"
+          ],
+          "answer": "D",
+          "explanation": "A 项缺主语，“通过……使”滥用介词导致主语残缺；B 项“品质”与“浮现”搭配不当；C 项语序不当，应为“随时发现并认真克服”。只有 D 项表述正确。"
+        },
+        {
+          "date": "2026-11-26",
+          "topic": "数量关系",
+          "source": "行测·数量关系",
+          "question": "甲、乙两人同时从 A、B 两地相向而行，甲每小时行 6 千米，乙每小时行 4 千米，3 小时后两人相遇。A、B 两地相距多少千米？（ ）",
+          "options": [
+            "24 千米",
+            "28 千米",
+            "30 千米",
+            "36 千米"
+          ],
+          "answer": "C",
+          "explanation": "相遇时两人共行路程即为两地距离：（6+4）×3=30 千米。"
+        },
+        {
+          "date": "2026-11-26",
+          "topic": "判断推理",
+          "source": "行测·判断推理",
+          "question": "如果小明参加了这次比赛，那么小红也会参加。小红没有参加这次比赛，由此可以推出（ ）。",
+          "options": [
+            "小明参加了比赛",
+            "小明没有参加比赛",
+            "小明可能参加了比赛",
+            "无法判断"
+          ],
+          "answer": "B",
+          "explanation": "否定后件则否定前件。小红没有参加，说明“小明参加→小红参加”的前件不成立，即小明没有参加。"
+        },
+        {
+          "date": "2026-11-26",
+          "topic": "资料分析",
+          "source": "行测·资料分析",
+          "question": "2025 年某市粮食产量统计表（单位：万吨）：小麦 120，水稻 150，玉米 90，大豆 40。水稻产量比小麦产量多百分之几？（ ）",
+          "options": [
+            "20%",
+            "25%",
+            "30%",
+            "33.3%"
+          ],
+          "answer": "B",
+          "explanation": "（150-120）÷120=25%。"
+        }
+      ],
+      "shenlun": {
+        "date": "2026-11-26",
+        "topic": "申论",
+        "source": "申论·概括题",
+        "question": "给定资料：近年来，A 市某社区以居民需求为导向，推出多项便民举措：设立“一站式”服务大厅，整合社保、医保等 30 余项业务，居民办事“只进一扇门”；组建 120 人的志愿服务队，为独居老人提供上门代办、定期探访；开设“周末课堂”，组织书法、健康讲座等活动 40 余场；建立线上议事平台，居民通过手机就能反映问题，问题平均办结时间由 7 天缩短至 2 天。居民满意度从 82% 提升至 96%。作答要求：请根据给定资料，概括该社区提升服务效能的主要做法，不超过 150 字。",
+        "options": [],
+        "answer": "该社区主要做法：一是整合服务资源，设立“一站式”服务大厅，社保、医保等 30 余项业务集中办理；二是组建 120 人志愿服务队，为独居老人提供上门代办和定期探访；三是丰富社区活动，开设“周末课堂”，举办书法、健康讲座等 40 余场；四是搭建线上议事平台，居民可手机反映问题，平均办结时间由 7 天缩短至 2 天；居民满意度由 82% 提升至 96%。",
+        "explanation": "申论概括题，参考答案供对照，不计分。"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "weekday": "周五",
+      "news": [
+        {
+          "title": "李强主持召开国务院常务会议",
+          "source": "新华社 · 2026年11月27日",
+          "summary": "听取推动高质量发展综合督查情况汇报，部署推进基本医疗保险省级统筹工作，审议通过《全民阅读促进条例（草案）》。"
+        },
+        {
+          "title": "习近平对党内法规工作作出重要指示",
+          "source": "新华社 · 2026年11月26日",
+          "summary": "强调坚持把依规治党当作管党治党基本方式，持续高质量推进党内法规制度建设。"
+        },
+        {
+          "title": "李强会见亚洲开发银行行长神田真人",
+          "source": "新华社 · 2026年11月27日",
+          "summary": "双方就深化中国与亚洲开发银行合作交换意见。"
+        }
+      ],
+      "xingce": [
+        {
+          "date": "2026-11-27",
+          "topic": "常识判断",
+          "source": "行测·常识判断",
+          "question": "下列关于我国古代科技成就的表述，正确的是（ ）。",
+          "options": [
+            "蔡伦改进造纸术是在东汉时期",
+            "毕昇发明活字印刷术是在唐朝",
+            "张衡发明地动仪是在西汉时期",
+            "祖冲之将圆周率精确到小数点后7位是在宋朝"
+          ],
+          "answer": "A",
+          "explanation": "蔡伦于东汉和帝时期改进造纸术；毕昇发明活字印刷术在北宋；张衡发明地动仪在东汉；祖冲之生活于南北朝时期。"
+        },
+        {
+          "date": "2026-11-27",
+          "topic": "言语理解",
+          "source": "行测·言语理解",
+          "question": "面对复杂多变的国际形势，我们要保持战略定力，________，既不妄自菲薄，也不妄自尊大，坚定不移走好自己的路。",
+          "options": [
+            "居安思危",
+            "不卑不亢",
+            "未雨绸缪",
+            "高瞻远瞩"
+          ],
+          "answer": "B",
+          "explanation": "“既不妄自菲薄，也不妄自尊大”与“不卑不亢”语义对应，指既不自卑也不自傲；A、C 强调防患于未然，D 强调眼光长远，均与句意不符。"
+        },
+        {
+          "date": "2026-11-27",
+          "topic": "数量关系",
+          "source": "行测·数量关系",
+          "question": "一项工程，甲单独做需要12天完成，乙单独做需要18天完成。两人合作4天后，剩下的由乙单独完成，还需要多少天？（ ）",
+          "options": [
+            "6天",
+            "8天",
+            "10天",
+            "12天"
+          ],
+          "answer": "B",
+          "explanation": "两人合作4天完成 4×(1/12+1/18)=5/9，剩余 4/9，乙单独完成需 (4/9)÷(1/18)=8 天。"
+        },
+        {
+          "date": "2026-11-27",
+          "topic": "判断推理",
+          "source": "行测·判断推理",
+          "question": "阳光：紫外线 （ ）",
+          "options": [
+            "电视：辐射",
+            "电脑：程序",
+            "音乐：音符",
+            "雨水：酸雨"
+          ],
+          "answer": "C",
+          "explanation": "紫外线是阳光的组成部分，音符是音乐的组成部分，二者均为整体与组成部分的关系。A 项电视与辐射是产生关系，D 项酸雨是雨水的一种，属种属关系。"
+        }
+      ],
+      "shenlun": {
+        "date": "2026-11-27",
+        "topic": "申论",
+        "source": "申论·概括题",
+        "question": "给定资料：近年来，B 市推进“15 分钟便民生活圈”建设：在社区周边布局菜市场、生鲜超市、便利店，居民步行 15 分钟可满足日常购物；新建社区食堂 120 家，为老年人提供平价午餐；增设 24 小时自助图书馆、健身驿站 80 处；开通社区微循环公交线路 15 条，串联医院、学校、商超；改造老旧小区 46 个，加装电梯 210 部。居民对生活便利度满意率达 94%。作答要求：请根据给定资料，概括 B 市建设“15 分钟便民生活圈”的主要做法，不超过 150 字。",
+        "options": [],
+        "answer": "B 市主要做法：一是完善商业配套，布局菜市场、生鲜超市、便利店，15 分钟可满足日常购物；二是新建社区食堂 120 家，为老年人提供平价午餐；三是增设文体设施，建 24 小时自助图书馆、健身驿站 80 处；四是开通社区微循环公交 15 条，串联医院、学校、商超；五是改造老旧小区 46 个，加装电梯 210 部；居民生活便利度满意率达 94%。",
+        "explanation": "申论概括题，参考答案供对照，不计分。"
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "weekday": "周六",
+      "news": [
+        {
+          "title": "以全面从严治党新成效护航高质量发展",
+          "source": "人民日报 · 2026年11月28日",
+          "summary": "记者走进湖北武汉等地基层一线，看全面从严治党如何护航高质量发展：发展方向更加坚定，干事创业的正能量不断激发。"
+        },
+        {
+          "title": "李强主持召开国务院常务会议",
+          "source": "新华社 · 2026年11月27日",
+          "summary": "听取推动高质量发展综合督查情况汇报，研究持续深化资本市场投融资综合改革，审议通过《生产安全事故隐患排查治理条例（草案）》。"
+        },
+        {
+          "title": "一见·APEC会场之外，外方领导人这样看深圳",
+          "source": "人民日报客户端 · 2026年11月28日",
+          "summary": "11月的深圳见证亚太合作再出发，《深圳倡议》成为APEC工商领导人峰会创办30年来首次以倡议形式发布的成果文件，《亚太经合组织领导人深圳展望》标注APEC合作新的里程碑。"
+        }
+      ],
+      "xingce": [
+        {
+          "date": "2026-11-28",
+          "topic": "常识判断",
+          "source": "行测·常识判断",
+          "question": "下列关于我国法律的表述，正确的是（ ）。",
+          "options": [
+            "我国宪法规定，公民有言论、出版、集会、结社、游行、示威的自由。",
+            "民法典规定，不满8周岁的未成年人为限制民事行为能力人。",
+            "刑法规定，已满14周岁不满16周岁的人犯罪，应当负刑事责任。",
+            "行政诉讼法规定，公民对行政机关制定的具有普遍约束力的决定、命令，可以直接提起行政诉讼。"
+          ],
+          "answer": "A",
+          "explanation": "A 项符合宪法第三十五条。B 项错误：民法典第二十条规定，不满 8 周岁的未成年人为无民事行为能力人。C 项错误：刑法第十七条规定，已满 14 周岁不满 16 周岁的人，只对故意杀人、故意伤害致人重伤或者死亡、强奸、抢劫、贩卖毒品、放火、爆炸、投放危险物质等八种犯罪负刑事责任。D 项错误：行政诉讼法第十三条规定，人民法院不受理公民对行政法规、规章或者行政机关制定、发布的具有普遍约束力的决定、命令提起的诉讼。"
+        },
+        {
+          "date": "2026-11-28",
+          "topic": "判断推理",
+          "source": "行测·判断推理",
+          "question": "所有公务员都是国家工作人员。小王是国家工作人员。所以，小王是公务员。以下关于这一推理的判断，正确的是（ ）。",
+          "options": [
+            "推理正确",
+            "推理错误，犯了“中项不周延”的逻辑错误",
+            "推理错误，犯了“偷换概念”的逻辑错误",
+            "无法判断推理是否正确"
+          ],
+          "answer": "B",
+          "explanation": "中项“国家工作人员”在两个前提中均不周延：大前提中它是肯定命题的谓项，不周延；小前提中它同样是肯定命题的谓项，不周延。两个不周延的中项不能必然推出结论，犯了中项不周延的错误。国家工作人员还包括事业编制人员、国有企业管理人员等，小王不一定是公务员。"
+        },
+        {
+          "date": "2026-11-28",
+          "topic": "数量关系",
+          "source": "行测·数量关系",
+          "question": "某商品原价 200 元，先提价 20%，再降价 20%，现价是多少元？（ ）",
+          "options": [
+            "192 元",
+            "196 元",
+            "200 元",
+            "204 元"
+          ],
+          "answer": "A",
+          "explanation": "提价后价格为 200×(1+20%)=240 元，再降价 20% 后为 240×(1-20%)=192 元。"
+        },
+        {
+          "date": "2026-11-28",
+          "topic": "资料分析",
+          "source": "行测·资料分析",
+          "question": "2025 年某省 GDP 为 60000 亿元，同比增长 5%；其中第一产业增加值 5000 亿元，同比增长 3%；第二产业增加值 24000 亿元，同比增长 4.5%；第三产业增加值 31000 亿元，同比增长 6%。下列说法正确的是（ ）。",
+          "options": [
+            "第三产业增加值占 GDP 的比重超过 50%",
+            "第一产业增加值的同比增量最大",
+            "第二产业增加值同比增长最快",
+            "该省 GDP 同比增量为 3000 亿元"
+          ],
+          "answer": "A",
+          "explanation": "A 项：31000÷60000≈51.7%＞50%，正确。B 项：第三产业同比增量约 31000÷1.06×6%≈1755 亿元，大于第一产业约 146 亿元，错误。C 项：第三产业增速 6% 最高，错误。D 项：GDP 同比增量为 60000-60000÷1.05≈2857 亿元，不是 3000 亿元，错误。"
+        }
+      ],
+      "shenlun": {
+        "date": "2026-11-28",
+        "topic": "申论",
+        "source": "申论·概括题",
+        "question": "给定资料：近年来，C 市推进政务服务“一网通办”：梳理公布 1200 余项“最多跑一次”事项，企业开办时间由 5 天压缩至 0.5 天；推行“无证明城市”改革，取消各类证明材料 300 余项；上线“随身办”App，90% 以上事项可手机办理；设立 24 小时自助服务区，群众深夜也能办业务；建立“好差评”制度，群众评价直达窗口责任人，差评整改率达 100%。企业和群众满意度达 98%。作答要求：请根据给定资料，概括 C 市推进政务服务“一网通办”的主要做法，不超过 150 字。",
+        "options": [],
+        "answer": "C 市主要做法：一是梳理公布 1200 余项“最多跑一次”事项，企业开办时间由 5 天压缩至 0.5 天；二是推行“无证明城市”改革，取消各类证明材料 300 余项；三是上线“随身办”App，90% 以上事项可手机办理；四是设立 24 小时自助服务区，群众深夜也能办业务；五是建立“好差评”制度，群众评价直达窗口责任人，差评整改率达 100%；企业和群众满意度达 98%。",
+        "explanation": "申论概括题，参考答案供对照，不计分。"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "weekday": "周日",
+      "news": [
+        {
+          "title": "李强主持召开国务院常务会议 研究持续深化资本市场投融资综合改革",
+          "source": "新华社 · 2026年11月29日",
+          "summary": "11月27日召开的国务院常务会议研究持续深化资本市场投融资综合改革工作，提出推动上市公司加大分红回购力度，加力发挥“国家队”稳市作用。"
+        },
+        {
+          "title": "前10月全国社会物流总额同比增长4.8%",
+          "source": "新华社 · 2026年11月29日",
+          "summary": "1至10月，全国社会物流总额为312.4万亿元，同比增长4.8%，物流运行延续稳中有进、质效提升的发展态势。"
+        },
+        {
+          "title": "第二十八届高交会闭幕 意向成交金额突破1750亿元",
+          "source": "新华社 · 2026年11月28日",
+          "summary": "本届高交会累计吸引48万余人次专业观众到场，其中国际观众超4.5万人次，现场促成570余项供需对接、投融资对接项目签约。"
+        }
+      ],
+      "xingce": [
+        {
+          "date": "2026-11-29",
+          "topic": "言语理解",
+          "source": "行测·言语理解",
+          "question": "数字技术与实体经济深度融合，正在重塑生产方式和产业形态。从智能工厂的柔性生产线，到田间地头的智慧农业；从远程医疗的跨越山海，到政务服务的“掌上办”，数字化转型已从“可选动作”变为“必答题”。然而，转型之路并非坦途，中小企业数字化水平偏低、数据要素流通不畅、复合型人才短缺等问题仍然突出。这段文字意在说明（ ）。",
+          "options": [
+            "数字化转型已成为经济社会发展的必然趋势",
+            "数字技术正在重塑生产方式和产业形态",
+            "数字化转型成效显著但仍面临诸多挑战",
+            "中小企业应加快数字化转型步伐"
+          ],
+          "answer": "C",
+          "explanation": "文段先讲数字化转型的成效与普及，再以“然而”转折指出中小企业数字化水平偏低、数据流通不畅、人才短缺等突出问题，意在说明转型成效显著但仍面临诸多挑战；A、B 只概括了前半部分，D 并非文段意图。"
+        },
+        {
+          "date": "2026-11-29",
+          "topic": "常识判断",
+          "source": "行测·常识判断",
+          "question": "下列关于“十五五”规划的表述，不正确的是（ ）。",
+          "options": [
+            "“十五五”时期是基本实现社会主义现代化夯实基础、全面发力的关键时期",
+            "“十五五”规划建议由党的二十届四中全会审议通过",
+            "“十五五”时期为2026年至2030年",
+            "“十五五”规划建议提出，到2035年全面建成社会主义现代化强国"
+          ],
+          "answer": "D",
+          "explanation": "到2035年的目标是基本实现社会主义现代化；全面建成社会主义现代化强国是本世纪中叶的目标。A、B、C 表述均正确。"
+        },
+        {
+          "date": "2026-11-29",
+          "topic": "判断推理",
+          "source": "行测·判断推理",
+          "question": "某单位组织体检，所有参加体检的员工都进行了血压测量。张三参加了体检，李四没有参加体检。由此可以推出（ ）。",
+          "options": [
+            "张三进行了血压测量",
+            "李四没有进行血压测量",
+            "张三和李四都进行了血压测量",
+            "无法确定张三是否进行了血压测量"
+          ],
+          "answer": "A",
+          "explanation": "所有参加体检的员工都进行了血压测量，张三参加了体检，可必然推出张三进行了血压测量；李四没有参加体检，不能推出他没有测血压（可能在别处测量），B、C、D 均错误。"
+        },
+        {
+          "date": "2026-11-29",
+          "topic": "资料分析",
+          "source": "行测·资料分析",
+          "question": "2025年某市社会消费品零售总额为4800亿元，同比增长6.5%；其中城镇消费品零售额4200亿元，同比增长6%；乡村消费品零售额600亿元，同比增长10%。下列说法正确的是（ ）。",
+          "options": [
+            "城镇消费品零售额占社会消费品零售总额的比重超过90%",
+            "乡村消费品零售额同比增量大于城镇消费品零售额同比增量",
+            "社会消费品零售总额同比增量约为293亿元",
+            "城镇消费品零售额同比增速高于乡村消费品零售额"
+          ],
+          "answer": "C",
+          "explanation": "A 项：4200÷4800=87.5%＜90%，错误。B 项：乡村同比增量约 600-600÷1.1≈54.5 亿元，城镇约 4200-4200÷1.06≈237.7 亿元，乡村小于城镇，错误。C 项：4800-4800÷1.065≈293 亿元，正确。D 项：城镇增速 6% 低于乡村 10%，错误。"
+        }
+      ],
+      "shenlun": {
+        "date": "2026-11-29",
+        "topic": "申论",
+        "source": "申论·概括题",
+        "question": "给定资料：近年来，D 县大力推进乡村振兴：发展特色产业，建成茶叶、猕猴桃基地 8000 亩，引进农产品加工企业 12 家，农户人均年增收 3200 元；改善人居环境，改造农村危房 560 户，新建污水处理设施 18 处，村庄绿化覆盖率达 45%；培育文明乡风，组建文艺队 25 支，开展移风易俗宣传 60 余场，红白事简办率达 90%；建强基层组织，选派驻村第一书记 30 名，村集体经济收入全部超过 10 万元。作答要求：请根据给定资料，概括 D 县推进乡村振兴的主要做法，不超过 150 字。",
+        "options": [],
+        "answer": "一是发展特色产业，建茶叶、猕猴桃基地8000亩，引进加工企业12家，户均增收3200元；二是改善人居环境，改造危房560户，新建污水设施18处，绿化率达45%；三是培育文明乡风，建文艺队25支，移风易俗宣传60场，红白事简办率达90%；四是建强基层组织，选派驻村第一书记30名，村集体收入超10万元。",
+        "explanation": "申论概括题，参考答案供对照，不计分。"
+      }
+    }
+  ],
+  "wrong_answers": []
+};
+    </script>
+    <script>
+      (function () {
+        var days = DATA.days.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        var LETTERS = ["A", "B", "C", "D", "E", "F"];
+        var state = {}; // date -> { picks: {qi: letter}, graded: bool, shenText, showRef }
+        var wrongBook = {}; // key date|qi -> {date, qi, mine}
+        var cur = days.length - 1; // default: latest day
+
+        function st(date) {
+          if (!state[date]) state[date] = { picks: {}, graded: false, shenText: "", showRef: false };
+          return state[date];
+        }
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+        function fmtDate(d) {
+          var p = d.split("-");
+          return p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
+        }
+
+        var pillsEl = document.getElementById("datePills");
+        var contentEl = document.getElementById("dayContent");
+        var prevBtn = document.getElementById("prevBtn");
+        var nextBtn = document.getElementById("nextBtn");
+        document.getElementById("footDays").textContent = days.length;
+
+        function renderNav() {
+          var day = days[cur];
+          document.getElementById("curDate").textContent = fmtDate(day.date);
+          document.getElementById("curSub").textContent =
+            day.weekday + " · 第 " + (cur + 1) + " 天 / 共 " + days.length + " 天";
+          prevBtn.disabled = cur <= 0;
+          nextBtn.disabled = cur >= days.length - 1;
+          pillsEl.innerHTML = days.map(function (d, i) {
+            var p = d.date.split("-");
+            return '<button type="button" role="tab" class="date-pill' + (i === cur ? " active" : "") +
+              '" data-i="' + i + '" aria-selected="' + (i === cur) + '">' +
+              Number(p[1]) + "月" + Number(p[2]) + "日" +
+              '<span class="dow">' + esc(d.weekday) + "</span></button>";
+          }).join("");
+          var act = pillsEl.querySelector(".active");
+          if (act && act.scrollIntoView) act.scrollIntoView({ block: "nearest", inline: "center" });
+        }
+
+        function renderDay() {
+          var day = days[cur];
+          var s = st(day.date);
+          var html = "";
+
+          /* ---- 时政速读 ---- */
+          html += '<section aria-label="时政速读"><div class="sec-rule"></div>' +
+            '<div class="sec-head"><h2>时政速读</h2><span class="sec-note">只读不设题，先过一遍</span></div>';
+          day.news.forEach(function (n) {
+            html += '<article class="card news-item"><h3>' + esc(n.title) + "</h3>" +
+              '<div class="news-src">' + esc(n.source) + "</div><p>" + esc(n.summary) + "</p></article>";
+          });
+          html += "</section>";
+
+          /* ---- 行测单选 ---- */
+          html += '<section aria-label="行测单选"><div class="sec-rule"></div>' +
+            '<div class="sec-head"><h2>行测单选</h2><span class="sec-note">共 ' + day.xingce.length + ' 题 · 点选作答</span></div>';
+          day.xingce.forEach(function (q, qi) {
+            var pick = s.picks[qi];
+            html += '<div class="card"><div class="q-head"><span class="q-num">' + (qi + 1) + "</span>" +
+              '<span class="q-topic">' + esc(q.topic) + '</span><span class="q-src">' + esc(q.source) + "</span>";
+            if (s.graded) {
+              var right = pick === q.answer;
+              html += '<span class="q-verdict ' + (right ? "right" : "wrong") + '">' +
+                (right ? "✓ 答对" : "✗ 答错") + "</span>";
+            }
+            html += '</div><p class="q-text">' + esc(q.question) + '</p><div class="opts">';
+            q.options.forEach(function (opt, oi) {
+              var L = LETTERS[oi];
+              var cls = "opt";
+              if (s.graded) {
+                if (L === q.answer) cls += " correct";
+                else if (L === pick) cls += " wrongpick";
+              } else if (L === pick) cls += " selected";
+              html += '<button type="button" class="opt ' + cls + '" data-q="' + qi + '" data-l="' + L + '"' +
+                (s.graded ? " disabled" : "") + '><span class="letter">' + L + "</span><span>" + esc(opt) + "</span></button>";
+            });
+            html += "</div>";
+            if (s.graded) {
+              html += '<div class="explain"><div class="ans-line">正确答案：<b>' + esc(q.answer) + "</b>" +
+                (pick ? "" : "（本题未作答）") + "</div>" + esc(q.explanation) + "</div>";
+            }
+            html += "</div>";
+          });
+
+          var answered = Object.keys(s.picks).length;
+          html += '<div class="quiz-actions">';
+          if (!s.graded) {
+            html += '<button type="button" class="btn-primary" id="gradeBtn"' +
+              (answered === 0 ? " disabled" : "") + ">交卷判分</button>" +
+              '<span class="quiz-hint">已答 ' + answered + " / " + day.xingce.length + " 题</span>";
+          } else {
+            var score = day.xingce.filter(function (q, qi) { return s.picks[qi] === q.answer; }).length;
+            html += '<span class="score-box">得分 <span class="score-num">' + score + "</span> / " + day.xingce.length + "</span>" +
+              '<button type="button" class="btn-ghost" id="redoBtn">重做一遍</button>';
+          }
+          html += "</div></section>";
+
+          /* ---- 申论小题 ---- */
+          var sh = day.shenlun;
+          var limit = 150;
+          var m = /不超过\s*(\d+)\s*字/.exec(sh.question);
+          if (m) limit = Number(m[1]);
+          var len = s.shenText.replace(/\s/g, "").length;
+          html += '<section aria-label="申论小题"><div class="sec-rule"></div>' +
+            '<div class="sec-head"><h2>申论小题</h2><span class="sec-note">' + esc(sh.source) + " · 不超过 " + limit + " 字</span></div>" +
+            '<div class="card"><p class="shen-q">' + esc(sh.question) + "</p>" +
+            '<div class="shen-box"><textarea id="shenText" placeholder="在这里写下你的答案……" aria-label="申论作答">' +
+            esc(s.shenText) + "</textarea></div>" +
+            '<div class="char-count' + (len > limit ? " over" : "") + '" id="shenCount">已写 ' + len + " 字 / 上限 " + limit + " 字</div>" +
+            '<div class="quiz-actions"><button type="button" class="btn-ghost" id="refBtn">' +
+            (s.showRef ? "收起参考答案" : "查看参考答案") + "</button></div>";
+          if (s.showRef) {
+            html += '<div class="ref-answer"><h4>参考答案</h4><p>' + esc(sh.answer) + "</p>" +
+              '<div class="ref-note">' + esc(sh.explanation) + "</div></div>";
+          }
+          html += "</div></section>";
+
+          contentEl.innerHTML = html;
+          bindDay(day);
+        }
+
+        function bindDay(day) {
+          var s = st(day.date);
+          contentEl.querySelectorAll(".opt").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              s.picks[Number(btn.getAttribute("data-q"))] = btn.getAttribute("data-l");
+              renderDay();
+            });
+          });
+          var gradeBtn = document.getElementById("gradeBtn");
+          if (gradeBtn) gradeBtn.addEventListener("click", function () {
+            s.graded = true;
+            day.xingce.forEach(function (q, qi) {
+              var key = day.date + "|" + qi;
+              if (s.picks[qi] === q.answer) delete wrongBook[key];
+              else wrongBook[key] = { date: day.date, qi: qi, mine: s.picks[qi] || null };
+            });
+            renderDay();
+            renderWrongBook();
+          });
+          var redoBtn = document.getElementById("redoBtn");
+          if (redoBtn) redoBtn.addEventListener("click", function () {
+            s.picks = {}; s.graded = false;
+            renderDay();
+          });
+          var ta = document.getElementById("shenText");
+          if (ta) ta.addEventListener("input", function () {
+            s.shenText = ta.value;
+            var limit = 150, m = /不超过\s*(\d+)\s*字/.exec(day.shenlun.question);
+            if (m) limit = Number(m[1]);
+            var len = ta.value.replace(/\s/g, "").length;
+            var c = document.getElementById("shenCount");
+            c.textContent = "已写 " + len + " 字 / 上限 " + limit + " 字";
+            c.className = "char-count" + (len > limit ? " over" : "");
+          });
+          var refBtn = document.getElementById("refBtn");
+          if (refBtn) refBtn.addEventListener("click", function () {
+            s.shenText = document.getElementById("shenText").value;
+            s.showRef = !s.showRef;
+            renderDay();
+          });
+        }
+
+        function renderWrongBook() {
+          var el = document.getElementById("wrongBook");
+          var keys = Object.keys(wrongBook).sort();
+          document.getElementById("wbCount").textContent = keys.length ? "共 " + keys.length + " 题" : "";
+          if (!keys.length) {
+            el.innerHTML = '<div class="empty-box">暂无错题。交卷后答错的行测题会自动收进这里，方便回头重练。</div>';
+            return;
+          }
+          var byDate = {};
+          keys.forEach(function (k) {
+            var w = wrongBook[k];
+            (byDate[w.date] = byDate[w.date] || []).push(w);
+          });
+          var html = "";
+          Object.keys(byDate).sort().forEach(function (date) {
+            var day = days.filter(function (d) { return d.date === date; })[0];
+            html += '<div class="wb-date">' + fmtDate(date) + " · " + esc(day.weekday) + "</div>";
+            byDate[date].forEach(function (w) {
+              var q = day.xingce[w.qi];
+              html += '<div class="card wb-item"><div class="q-head"><span class="q-topic">' + esc(q.topic) +
+                '</span><span class="q-src">' + esc(q.source) + '</span></div>' +
+                '<p class="q-text">' + esc(q.question) + "</p>" +
+                '<div class="wb-meta">你的答案：<span class="mine">' + (w.mine ? esc(w.mine) : "未作答") +
+                '</span>　正确答案：<span class="right-ans">' + esc(q.answer) + "</span></div>" +
+                '<div class="explain">' + esc(q.explanation) + "</div></div>";
+            });
+          });
+          el.innerHTML = html;
+        }
+
+        function go(i) {
+          cur = Math.max(0, Math.min(days.length - 1, i));
+          renderNav();
+          renderDay();
+          window.scrollTo({ top: 0 });
+        }
+        prevBtn.addEventListener("click", function () { go(cur - 1); });
+        nextBtn.addEventListener("click", function () { go(cur + 1); });
+        pillsEl.addEventListener("click", function (e) {
+          var b = e.target.closest(".date-pill");
+          if (b) go(Number(b.getAttribute("data-i")));
+        });
+
+        renderNav();
+        renderDay();
+        renderWrongBook();
+      })();
+    </script>
+  </body>
 </html>
