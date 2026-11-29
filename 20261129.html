@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>时政每日练-20261129</title>
+    <style>
+      :root {
+        --red: #b4232a;
+        --red-deep: #8f1a20;
+        --red-soft: #fbeeee;
+        --red-line: #e5b6b8;
+        --bg: #f7f4f1;
+        --surface: #ffffff;
+        --ink: #221d1a;
+        --ink-2: #5c554f;
+        --ink-3: #8a817a;
+        --line: #e6ded8;
+        --green: #1d7a3a;
+        --green-bg: #e9f6ec;
+        --green-line: #a9d8b4;
+        --wrong: #c0262c;
+        --wrong-bg: #fdeeee;
+        --wrong-line: #f0b4b6;
+        --gold: #b07d2b;
+        --shadow: 0 1px 3px rgba(60, 20, 20, .06), 0 6px 18px rgba(60, 20, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --red: #e0656b;
+          --red-deep: #c94a51;
+          --red-soft: #3a2224;
+          --red-line: #6e3a3e;
+          --bg: #171314;
+          --surface: #221d1e;
+          --ink: #f0e9e6;
+          --ink-2: #c4bab4;
+          --ink-3: #978982;
+          --line: #3a3230;
+          --green: #6fce8b;
+          --green-bg: #1d3323;
+          --green-line: #3f6b4a;
+          --wrong: #f08a8e;
+          --wrong-bg: #3d2324;
+          --wrong-line: #754244;
+          --gold: #d9a84e;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        padding-bottom: 108px;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+      /* ---------- Header ---------- */
+      header.hero {
+        background: linear-gradient(160deg, var(--red-deep) 0%, var(--red) 70%);
+        color: #fff;
+        padding: 30px 0 26px;
+      }
+      @media (prefers-color-scheme: dark) {
+        header.hero { background: linear-gradient(160deg, #5c1d20 0%, #7c262c 70%); }
+      }
+      .hero .kicker {
+        font-size: 13px; letter-spacing: .18em; opacity: .85; margin: 0 0 6px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+        font-size: clamp(28px, 7vw, 40px);
+        font-weight: 700;
+        letter-spacing: .02em;
+        line-height: 1.25;
+      }
+      .hero .date { margin: 8px 0 0; font-size: 15px; opacity: .92; }
+      .hero .intro {
+        margin: 16px 0 0;
+        padding: 12px 14px;
+        background: rgba(255,255,255,.13);
+        border: 1px solid rgba(255,255,255,.28);
+        border-radius: 10px;
+        font-size: 14.5px;
+        line-height: 1.7;
+      }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 30px; }
+      .sec-head {
+        display: flex; align-items: baseline; gap: 10px;
+        margin: 0 0 14px;
+      }
+      .sec-head .no {
+        font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+        color: var(--red); font-weight: 700; font-size: 20px;
+      }
+      .sec-head h2 {
+        margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .01em;
+      }
+      .sec-head .note { margin-left: auto; font-size: 13px; color: var(--ink-3); }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+
+      /* ---------- News ---------- */
+      .news h3 { margin: 0 0 4px; font-size: 16.5px; line-height: 1.55; font-weight: 700; }
+      .news .src { font-size: 12.5px; color: var(--ink-3); margin: 0 0 8px; }
+      .news p.body { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+      /* ---------- Questions ---------- */
+      .q-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num {
+        font-family: "Songti SC", "STSong", serif; font-weight: 700; font-size: 17px;
+      }
+      .tag {
+        font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 999px;
+        background: var(--red-soft); color: var(--red); border: 1px solid var(--red-line);
+        font-weight: 600;
+      }
+      .tag.plain { background: transparent; color: var(--ink-3); border-color: var(--line); }
+      .verdict { margin-left: auto; font-size: 13.5px; font-weight: 700; display: none; }
+      .verdict.ok { color: var(--green); display: inline; }
+      .verdict.bad { color: var(--wrong); display: inline; }
+      .q-text { margin: 0 0 14px; font-size: 15.5px; text-align: justify; }
+      .options { display: grid; gap: 9px; }
+      .opt {
+        display: flex; gap: 10px; align-items: flex-start;
+        width: 100%; text-align: left;
+        padding: 11px 13px; min-height: 48px;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        font: inherit; font-size: 15px; line-height: 1.6; color: var(--ink);
+        cursor: pointer;
+        transition: border-color .15s, background .15s;
+      }
+      .opt .letter {
+        flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+        border: 1.5px solid var(--ink-3); color: var(--ink-2);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 13.5px; font-weight: 700; margin-top: 1px;
+      }
+      .opt:hover { border-color: var(--red-line); }
+      .opt.selected { border-color: var(--red); background: var(--red-soft); }
+      .opt.selected .letter { background: var(--red); border-color: var(--red); color: #fff; }
+      .opt.correct { border-color: var(--green); background: var(--green-bg); }
+      .opt.correct .letter { background: var(--green); border-color: var(--green); color: #fff; }
+      .opt.wrongpick { border-color: var(--wrong); background: var(--wrong-bg); }
+      .opt.wrongpick .letter { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .explain {
+        display: none; margin-top: 14px; padding: 12px 14px;
+        background: var(--bg); border: 1px dashed var(--line); border-radius: 10px;
+        font-size: 14.5px; color: var(--ink-2);
+      }
+      .explain .lbl { font-weight: 700; color: var(--ink); }
+      .explain .ans { font-weight: 700; color: var(--green); }
+      .graded .explain { display: block; }
+
+      /* ---------- Essay ---------- */
+      .material {
+        background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+        padding: 13px 15px; font-size: 15px; text-align: justify; margin: 0 0 12px;
+      }
+      .req { font-size: 15px; margin: 0 0 12px; }
+      .req b { color: var(--red); }
+      textarea {
+        width: 100%; min-height: 132px; resize: vertical;
+        font: inherit; font-size: 15.5px; line-height: 1.7;
+        padding: 12px 13px; border-radius: 10px;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      textarea:focus { outline: none; border-color: var(--red); }
+      textarea:disabled { background: var(--bg); color: var(--ink-2); }
+      .count { text-align: right; font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+      .count.over { color: var(--wrong); font-weight: 700; }
+      .ref-answer {
+        display: none; margin-top: 14px; padding: 13px 15px;
+        border: 1px solid var(--green-line); background: var(--green-bg);
+        border-radius: 10px; font-size: 14.5px;
+      }
+      .ref-answer .lbl { font-weight: 700; color: var(--green); display: block; margin-bottom: 4px; }
+      .graded .ref-answer { display: block; }
+
+      /* ---------- Wrong book ---------- */
+      .empty-note { color: var(--ink-3); font-size: 15px; margin: 0; text-align: center; padding: 8px 0; }
+      .wrong-item { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+      .wrong-item:last-child { border-bottom: none; }
+      .wrong-item .t { font-weight: 700; }
+      .wrong-item .a { color: var(--green); font-weight: 700; }
+
+      /* ---------- Score banner ---------- */
+      #scoreBanner {
+        display: none; margin-top: 30px;
+        border-radius: 14px; padding: 20px 18px; text-align: center;
+        background: var(--red-soft); border: 1px solid var(--red-line);
+      }
+      #scoreBanner.show { display: block; }
+      #scoreBanner .score {
+        font-family: "Songti SC", "STSong", serif;
+        font-size: 34px; font-weight: 700; color: var(--red); line-height: 1.2;
+      }
+      #scoreBanner .sub { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+
+      /* ---------- Bottom bar ---------- */
+      .bottombar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -4px 16px rgba(0,0,0,.07);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      }
+      .bottombar .inner { max-width: 760px; margin: 0 auto; }
+      .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+      .progress-txt { font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
+      .progress-track { flex: 1; height: 7px; border-radius: 99px; background: var(--line); overflow: hidden; }
+      .progress-fill { height: 100%; width: 0%; background: var(--red); border-radius: 99px; transition: width .25s; }
+      .actions { display: flex; gap: 9px; align-items: stretch; }
+      .btn {
+        font: inherit; font-weight: 700; cursor: pointer; border-radius: 10px;
+        min-height: 46px; padding: 0 18px; font-size: 15.5px;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .btn.primary { flex: 1; background: var(--red); border-color: var(--red); color: #fff; }
+      .btn.primary.confirm { background: var(--gold); border-color: var(--gold); }
+      .btn:disabled { opacity: .55; cursor: default; }
+      .toggle-wrap {
+        display: none; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2);
+        padding: 0 4px; user-select: none;
+      }
+      .toggle-wrap.show { display: flex; }
+      .toggle-wrap label { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer; }
+      .toggle-wrap input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--red); }
+      .hidden-q { display: none !important; }
+      .all-right-note { display: none; text-align: center; color: var(--green); font-weight: 700; padding: 16px 0 4px; }
+      .all-right-note.show { display: block; }
+
+      footer.note { margin: 34px 0 6px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
+      @media (prefers-reduced-motion: reduce) {
+        .opt, .progress-fill { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="kicker">2027 湖北省考 · 每日练习</p>
+        <h1>时政每日练-20261129</h1>
+        <p class="date">2026年11月29日 · 星期日</p>
+        <p class="intro">行测 4 道单选 + 申论 1 道。行测点选项作答，点「交卷」看成绩与解析；申论在输入框作答，交卷后对照参考答案自查。</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- 一、今日时政速读 -->
+      <section aria-labelledby="sec-news">
+        <div class="sec-head">
+          <span class="no">一</span>
+          <h2 id="sec-news">今日时政速读</h2>
+          <span class="note">只读新闻，不设题</span>
+        </div>
+
+        <article class="card news">
+          <h3>李强主持召开国务院常务会议 研究持续深化资本市场投融资综合改革</h3>
+          <p class="src">新华社 · 2026年11月29日</p>
+          <p class="body">11月27日召开的国务院常务会议研究持续深化资本市场投融资综合改革工作，提出推动上市公司加大分红回购力度，加力发挥“国家队”稳市作用。</p>
+        </article>
+
+        <article class="card news">
+          <h3>前10月全国社会物流总额同比增长4.8%</h3>
+          <p class="src">新华社 · 2026年11月29日</p>
+          <p class="body">1至10月，全国社会物流总额为312.4万亿元，同比增长4.8%，物流运行延续稳中有进、质效提升的发展态势。</p>
+        </article>
+
+        <article class="card news">
+          <h3>第二十八届高交会闭幕 意向成交金额突破1750亿元</h3>
+          <p class="src">新华社 · 2026年11月28日</p>
+          <p class="body">本届高交会累计吸引48万余人次专业观众到场，其中国际观众超4.5万人次，现场促成570余项供需对接、投融资对接项目签约。</p>
+        </article>
+      </section>
+
+      <!-- 成绩 -->
+      <div id="scoreBanner" role="status">
+        <div class="score" id="scoreText"></div>
+        <div class="sub" id="scoreSub"></div>
+      </div>
+
+      <!-- 二、行测单选题 -->
+      <section aria-labelledby="sec-quiz">
+        <div class="sec-head">
+          <span class="no">二</span>
+          <h2 id="sec-quiz">行测单选题</h2>
+          <span class="note">共 4 题 · 点选作答</span>
+        </div>
+        <p class="all-right-note" id="allRightNote">全部答对，没有错题 🎉</p>
+        <div id="quizList"></div>
+      </section>
+
+      <!-- 三、申论小题 -->
+      <section aria-labelledby="sec-essay">
+        <div class="sec-head">
+          <span class="no">三</span>
+          <h2 id="sec-essay">申论小题</h2>
+          <span class="note">第 5 题 · 不计分</span>
+        </div>
+        <article class="card" id="essayCard">
+          <div class="q-head">
+            <span class="q-num">第 5 题</span>
+            <span class="tag">申论</span>
+            <span class="tag plain">概括题</span>
+          </div>
+          <p class="material">近年来，D 县大力推进乡村振兴：发展特色产业，建成茶叶、猕猴桃基地 8000 亩，引进农产品加工企业 12 家，农户人均年增收 3200 元；改善人居环境，改造农村危房 560 户，新建污水处理设施 18 处，村庄绿化覆盖率达 45%；培育文明乡风，组建文艺队 25 支，开展移风易俗宣传 60 余场，红白事简办率达 90%；建强基层组织，选派驻村第一书记 30 名，村集体经济收入全部超过 10 万元。</p>
+          <p class="req"><b>作答要求：</b>请根据给定资料，概括 D 县推进乡村振兴的主要做法，不超过 150 字。</p>
+          <label for="essayInput" class="sr-only" style="position:absolute;left:-9999px;">申论作答</label>
+          <textarea id="essayInput" maxlength="150" placeholder="在此输入你的作答……"></textarea>
+          <div class="count" id="essayCount">0 / 150 字</div>
+          <div class="ref-answer">
+            <span class="lbl">参考答案</span>
+            一是发展特色产业，建茶叶、猕猴桃基地8000亩，引进加工企业12家，户均增收3200元；二是改善人居环境，改造危房560户，新建污水设施18处，绿化率达45%；三是培育文明乡风，建文艺队25支，移风易俗宣传60场，红白事简办率达90%；四是建强基层组织，选派驻村第一书记30名，村集体收入超10万元。
+          </div>
+        </article>
+      </section>
+
+      <!-- 四、错题本 -->
+      <section aria-labelledby="sec-wrong">
+        <div class="sec-head">
+          <span class="no">四</span>
+          <h2 id="sec-wrong">错题本</h2>
+        </div>
+        <div class="card" id="wrongBook">
+          <p class="empty-note" id="wrongEmpty">暂无错题</p>
+          <div id="wrongList"></div>
+        </div>
+      </section>
+
+      <footer class="note">时政每日练 · 2026年11月29日</footer>
+    </main>
+
+    <!-- 底部固定栏 -->
+    <div class="bottombar">
+      <div class="inner">
+        <div class="progress-row">
+          <span class="progress-txt" id="progressText">已答 0 / 4 题</span>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="actions">
+          <div class="toggle-wrap" id="wrongToggleWrap">
+            <label for="wrongToggle"><input type="checkbox" id="wrongToggle" /> 只看错题</label>
+          </div>
+          <button class="btn" id="redoBtn" type="button" style="display:none;">重做</button>
+          <button class="btn primary" id="submitBtn" type="button">交卷</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var QUESTIONS = [
+        {
+          num: 1, type: "言语理解",
+          text: "数字技术与实体经济深度融合，正在重塑生产方式和产业形态。从智能工厂的柔性生产线，到田间地头的智慧农业；从远程医疗的跨越山海，到政务服务的“掌上办”，数字化转型已从“可选动作”变为“必答题”。然而，转型之路并非坦途，中小企业数字化水平偏低、数据要素流通不畅、复合型人才短缺等问题仍然突出。这段文字意在说明（ ）。",
+          options: [
+            "数字化转型已成为经济社会发展的必然趋势",
+            "数字技术正在重塑生产方式和产业形态",
+            "数字化转型成效显著但仍面临诸多挑战",
+            "中小企业应加快数字化转型步伐"
+          ],
+          answer: 2,
+          explain: "文段先讲数字化转型的成效与普及，再以“然而”转折指出中小企业数字化水平偏低、数据流通不畅、人才短缺等突出问题，意在说明转型成效显著但仍面临诸多挑战；A、B 只概括了前半部分，D 并非文段意图。"
+        },
+        {
+          num: 2, type: "常识判断",
+          text: "下列关于“十五五”规划的表述，不正确的是（ ）。",
+          options: [
+            "“十五五”时期是基本实现社会主义现代化夯实基础、全面发力的关键时期",
+            "“十五五”规划建议由党的二十届四中全会审议通过",
+            "“十五五”时期为2026年至2030年",
+            "“十五五”规划建议提出，到2035年全面建成社会主义现代化强国"
+          ],
+          answer: 3,
+          explain: "到2035年的目标是基本实现社会主义现代化；全面建成社会主义现代化强国是本世纪中叶的目标。A、B、C 表述均正确。"
+        },
+        {
+          num: 3, type: "判断推理",
+          text: "某单位组织体检，所有参加体检的员工都进行了血压测量。张三参加了体检，李四没有参加体检。由此可以推出（ ）。",
+          options: [
+            "张三进行了血压测量",
+            "李四没有进行血压测量",
+            "张三和李四都进行了血压测量",
+            "无法确定张三是否进行了血压测量"
+          ],
+          answer: 0,
+          explain: "所有参加体检的员工都进行了血压测量，张三参加了体检，可必然推出张三进行了血压测量；李四没有参加体检，不能推出他没有测血压（可能在别处测量），B、C、D 均错误。"
+        },
+        {
+          num: 4, type: "资料分析",
+          text: "2025年某市社会消费品零售总额为4800亿元，同比增长6.5%；其中城镇消费品零售额4200亿元，同比增长6%；乡村消费品零售额600亿元，同比增长10%。下列说法正确的是（ ）。",
+          options: [
+            "城镇消费品零售额占社会消费品零售总额的比重超过90%",
+            "乡村消费品零售额同比增量大于城镇消费品零售额同比增量",
+            "社会消费品零售总额同比增量约为293亿元",
+            "城镇消费品零售额同比增速高于乡村消费品零售额"
+          ],
+          answer: 2,
+          explain: "A 项：4200÷4800=87.5%＜90%，错误。B 项：乡村同比增量约 600-600÷1.1≈54.5 亿元，城镇约 4200-4200÷1.06≈237.7 亿元，乡村小于城镇，错误。C 项：4800-4800÷1.065≈293 亿元，正确。D 项：城镇增速 6% 低于乡村 10%，错误。"
+        }
+      ];
+
+      var LETTERS = ["A", "B", "C", "D"];
+      var picks = [null, null, null, null];
+      var submitted = false;
+      var confirming = false;
+
+      var quizList = document.getElementById("quizList");
+      var progressText = document.getElementById("progressText");
+      var progressFill = document.getElementById("progressFill");
+      var submitBtn = document.getElementById("submitBtn");
+      var redoBtn = document.getElementById("redoBtn");
+      var wrongToggleWrap = document.getElementById("wrongToggleWrap");
+      var wrongToggle = document.getElementById("wrongToggle");
+      var scoreBanner = document.getElementById("scoreBanner");
+      var scoreText = document.getElementById("scoreText");
+      var scoreSub = document.getElementById("scoreSub");
+      var essayInput = document.getElementById("essayInput");
+      var essayCount = document.getElementById("essayCount");
+      var essayCard = document.getElementById("essayCard");
+      var allRightNote = document.getElementById("allRightNote");
+      var wrongEmpty = document.getElementById("wrongEmpty");
+      var wrongList = document.getElementById("wrongList");
+
+      function renderQuestions() {
+        quizList.innerHTML = "";
+        QUESTIONS.forEach(function (q, qi) {
+          var card = document.createElement("article");
+          card.className = "card q-card";
+          card.id = "qcard-" + qi;
+
+          var head = document.createElement("div");
+          head.className = "q-head";
+          head.innerHTML = '<span class="q-num">第 ' + q.num + ' 题</span>' +
+            '<span class="tag">' + q.type + '</span>' +
+            '<span class="verdict" id="verdict-' + qi + '"></span>';
+          card.appendChild(head);
+
+          var p = document.createElement("p");
+          p.className = "q-text";
+          p.textContent = q.text;
+          card.appendChild(p);
+
+          var opts = document.createElement("div");
+          opts.className = "options";
+          q.options.forEach(function (optText, oi) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "opt";
+            b.setAttribute("aria-pressed", "false");
+            var letter = document.createElement("span");
+            letter.className = "letter";
+            letter.textContent = LETTERS[oi];
+            var body = document.createElement("span");
+            body.textContent = optText;
+            b.appendChild(letter);
+            b.appendChild(body);
+            b.addEventListener("click", function () { pick(qi, oi); });
+            opts.appendChild(b);
+          });
+          card.appendChild(opts);
+
+          var ex = document.createElement("div");
+          ex.className = "explain";
+          ex.innerHTML = '<span class="lbl">正确答案：</span><span class="ans">' + LETTERS[q.answer] +
+            '</span>　<span class="lbl">解析：</span>' + escapeHtml(q.explain);
+          card.appendChild(ex);
+
+          quizList.appendChild(card);
+        });
+      }
+
+      function escapeHtml(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function answeredCount() {
+        return picks.filter(function (p) { return p !== null; }).length;
+      }
+
+      function updateProgress() {
+        var n = answeredCount();
+        progressText.textContent = submitted
+          ? "已交卷 · 答对 " + score() + " / 4 题"
+          : "已答 " + n + " / 4 题";
+        progressFill.style.width = (n / 4 * 100) + "%";
+        if (!submitted && !confirming) submitBtn.textContent = "交卷";
+      }
+
+      function score() {
+        var s = 0;
+        QUESTIONS.forEach(function (q, i) { if (picks[i] === q.answer) s++; });
+        return s;
+      }
+
+      function pick(qi, oi) {
+        if (submitted) return;
+        picks[qi] = oi;
+        confirming = false;
+        submitBtn.classList.remove("confirm");
+        var card = document.getElementById("qcard-" + qi);
+        var btns = card.querySelectorAll(".opt");
+        btns.forEach(function (b, bi) {
+          b.classList.toggle("selected", bi === oi);
+          b.setAttribute("aria-pressed", bi === oi ? "true" : "false");
+        });
+        updateProgress();
+      }
+
+      function grade() {
+        submitted = true;
+        confirming = false;
+        submitBtn.classList.remove("confirm");
+        var wrongIdx = [];
+        QUESTIONS.forEach(function (q, qi) {
+          var card = document.getElementById("qcard-" + qi);
+          card.classList.add("graded");
+          var ok = picks[qi] === q.answer;
+          if (!ok) wrongIdx.push(qi);
+          var v = document.getElementById("verdict-" + qi);
+          if (picks[qi] === null) { v.textContent = "未作答"; v.className = "verdict bad"; }
+          else if (ok) { v.textContent = "✓ 答对"; v.className = "verdict ok"; }
+          else { v.textContent = "✗ 答错"; v.className = "verdict bad"; }
+          var btns = card.querySelectorAll(".opt");
+          btns.forEach(function (b, bi) {
+            b.disabled = true;
+            b.classList.remove("selected");
+            if (bi === q.answer) b.classList.add("correct");
+            else if (bi === picks[qi]) b.classList.add("wrongpick");
+          });
+        });
+
+        var s = score();
+        scoreText.textContent = s + " / 4 题正确";
+        scoreSub.textContent = s === 4 ? "全部答对，状态很好。" :
+          s >= 3 ? "只差一点，看看错题解析。" :
+          s >= 2 ? "过半了，错题解析值得细看。" : "别灰心，逐题看解析，下次稳住。";
+        scoreBanner.classList.add("show");
+
+        essayInput.disabled = true;
+        essayCard.classList.add("graded");
+
+        submitBtn.style.display = "none";
+        redoBtn.style.display = "";
+        wrongToggleWrap.classList.add("show");
+        applyWrongFilter();
+
+        // 错题本
+        wrongList.innerHTML = "";
+        if (wrongIdx.length === 0) {
+          wrongEmpty.style.display = "";
+          wrongEmpty.textContent = "暂无错题";
+        } else {
+          wrongEmpty.style.display = "none";
+          wrongIdx.forEach(function (qi) {
+            var q = QUESTIONS[qi];
+            var div = document.createElement("div");
+            div.className = "wrong-item";
+            div.innerHTML = '<span class="t">第 ' + q.num + ' 题（' + q.type + '）</span>　正确答案：<span class="a">' +
+              LETTERS[q.answer] + '</span>' + (picks[qi] === null ? '（未作答）' : '，你选了 ' + LETTERS[picks[qi]]);
+            wrongList.appendChild(div);
+          });
+        }
+        updateProgress();
+        scoreBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function applyWrongFilter() {
+        var only = wrongToggle.checked;
+        var anyWrongVisible = false;
+        QUESTIONS.forEach(function (q, qi) {
+          var card = document.getElementById("qcard-" + qi);
+          var isWrong = picks[qi] !== q.answer;
+          if (isWrong) anyWrongVisible = true;
+          card.classList.toggle("hidden-q", only && !isWrong);
+        });
+        allRightNote.classList.toggle("show", only && !anyWrongVisible);
+      }
+
+      submitBtn.addEventListener("click", function () {
+        if (submitted) return;
+        var n = answeredCount();
+        if (n < 4 && !confirming) {
+          confirming = true;
+          submitBtn.textContent = "还有 " + (4 - n) + " 题未答，确认交卷？";
+          submitBtn.classList.add("confirm");
+          return;
+        }
+        grade();
+      });
+
+      redoBtn.addEventListener("click", function () {
+        picks = [null, null, null, null];
+        submitted = false;
+        confirming = false;
+        wrongToggle.checked = false;
+        wrongToggleWrap.classList.remove("show");
+        redoBtn.style.display = "none";
+        submitBtn.style.display = "";
+        submitBtn.textContent = "交卷";
+        scoreBanner.classList.remove("show");
+        allRightNote.classList.remove("show");
+        essayInput.disabled = false;
+        essayCard.classList.remove("graded");
+        wrongList.innerHTML = "";
+        wrongEmpty.style.display = "";
+        wrongEmpty.textContent = "暂无错题";
+        renderQuestions();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      wrongToggle.addEventListener("change", applyWrongFilter);
+
+      essayInput.addEventListener("input", function () {
+        var n = essayInput.value.length;
+        essayCount.textContent = n + " / 150 字";
+        essayCount.classList.toggle("over", n > 150);
+      });
+
+      renderQuestions();
+      updateProgress();
+    </script>
+  </body>
+</html>
